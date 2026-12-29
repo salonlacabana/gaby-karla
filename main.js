@@ -1,10 +1,10 @@
 import './style.css'
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAudioPlayer();
+  initEnvelope();
   initScrollReveal();
   initCountdown();
-  initAudioPlayer();
-  createPetals();
   createGiftsAnimation();
   initGallerySlideshow();
 });
@@ -94,56 +94,87 @@ function initAudioPlayer() {
   const playBtn = document.getElementById("play-music-btn");
   const playIcon = document.getElementById("play-icon");
   const pauseIcon = document.getElementById("pause-icon");
-  let isPlaying = false;
+  const musicText = document.getElementById("music-text");
 
   if (!playBtn || !audio) return;
 
+  const updateUI = (playing) => {
+    playIcon.style.display = playing ? "none" : "block";
+    pauseIcon.style.display = playing ? "block" : "none";
+    playBtn.classList.toggle("pulse-anim", playing);
+    playBtn.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+    if (musicText) {
+      musicText.textContent = playing ? "Pausar" : "Reproducir";
+    }
+  };
+
+  audio.addEventListener("play", () => updateUI(true));
+  audio.addEventListener("pause", () => updateUI(false));
+
   playBtn.addEventListener("click", () => {
-    if (isPlaying) {
-      audio.pause();
-      playIcon.style.display = "block";
-      pauseIcon.style.display = "none";
-      playBtn.classList.remove("pulse-anim");
-    } else {
+    if (audio.paused) {
       audio.play().catch(e => console.log("Audio play prevented by browser:", e));
-      playIcon.style.display = "none";
-      pauseIcon.style.display = "block";
-      playBtn.classList.add("pulse-anim");
-    }
-    isPlaying = !isPlaying;
-  });
-}
-
-// 4. Create falling petals
-function createPetals() {
-  const containers = document.querySelectorAll('.petals-container');
-  if (containers.length === 0) return;
-
-  const petalCount = 30;
-
-  containers.forEach(container => {
-    for (let i = 0; i < petalCount; i++) {
-      const petal = document.createElement('div');
-      petal.classList.add('petal');
-
-      // Randomize properties
-      const size = Math.random() * 20 + 20; // 20px to 40px
-      const left = Math.random() * 100; // 0% to 100%
-      const animDuration = Math.random() * 5 + 5; // 5s to 10s
-      const animDelay = Math.random() * 5; // 0s to 5s
-
-      petal.style.width = `${size}px`;
-      petal.style.height = `${size}px`;
-      petal.style.left = `${left}%`;
-      petal.style.animationDuration = `${animDuration}s`;
-      petal.style.animationDelay = `${animDelay}s`;
-
-      container.appendChild(petal);
+    } else {
+      audio.pause();
     }
   });
 }
 
-// 5. Create falling gifts (envelopes and bows/gifts)
+// 3b. Interactive Envelope Welcome Screen
+function initEnvelope() {
+  const overlay = document.getElementById("envelope-overlay");
+  const sealBtn = document.getElementById("envelope-seal");
+  const audio = document.getElementById("bg-music");
+
+  if (!overlay) return;
+
+  document.documentElement.classList.add("envelope-locked");
+  document.body.classList.add("envelope-locked");
+
+  let hasOpened = false;
+  let finished = false;
+
+  const unlockAndHide = () => {
+    if (finished) return;
+    finished = true;
+    document.documentElement.classList.remove("envelope-locked");
+    document.body.classList.remove("envelope-locked");
+    overlay.hidden = true;
+  };
+
+  const openEnvelope = () => {
+    if (hasOpened) return;
+    hasOpened = true;
+
+    // Fire .play() synchronously inside the user gesture to bypass mobile autoplay blocks
+    if (audio && audio.paused) {
+      audio.play().catch(e => console.log("Audio play prevented by browser:", e));
+    }
+
+    overlay.classList.add("opening");
+
+    setTimeout(() => {
+      overlay.classList.add("fade-out");
+      overlay.addEventListener("transitionend", (e) => {
+        if (e.target === overlay && e.propertyName === "opacity") {
+          unlockAndHide();
+        }
+      });
+      // Safety fallback in case transitionend doesn't fire
+      setTimeout(unlockAndHide, 1150);
+    }, 550);
+  };
+
+  overlay.addEventListener("click", openEnvelope);
+  if (sealBtn) {
+    sealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openEnvelope();
+    });
+  }
+}
+
+// 4. Create falling gifts (envelopes and bows/gifts)
 function createGiftsAnimation() {
   const containers = document.querySelectorAll('.gifts-anim-container');
   if (containers.length === 0) return;

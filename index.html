@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="envelope-locked">
 
 <head>
   <meta charset="UTF-8" />
@@ -11,13 +11,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="/style.css" />
 </head>
 
-<body>
+<body class="envelope-locked">
+
+  <!-- Pantalla de bienvenida: Sobre interactivo -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true"
+    aria-label="Sobre de invitación de boda de Gaby y Karla">
+    <div class="envelope-stage">
+      <div class="envelope-inner"></div>
+      <div class="envelope-flap-wrap envelope-flap-left-wrap">
+        <div class="envelope-flap envelope-flap-left"></div>
+      </div>
+      <div class="envelope-flap-wrap envelope-flap-right-wrap">
+        <div class="envelope-flap envelope-flap-right"></div>
+      </div>
+      <div class="envelope-flap-wrap envelope-flap-bottom-wrap">
+        <div class="envelope-flap envelope-flap-bottom"></div>
+      </div>
+      <svg class="envelope-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,100 50,46 100,100" />
+      </svg>
+      <div class="envelope-flap-top-wrap">
+        <div class="envelope-flap envelope-flap-top"></div>
+        <svg class="envelope-top-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,0 50,56 100,0" />
+        </svg>
+      </div>
+      <button type="button" id="envelope-seal" class="envelope-seal" aria-label="Abrir invitación">
+        <span class="envelope-seal-initials">G &amp; K</span>
+        <span class="envelope-seal-divider" aria-hidden="true"></span>
+        <span class="envelope-seal-text">Abrir</span>
+      </button>
+    </div>
+  </div>
 
   <main id="app">
     <!-- Section 1: Hero -->
@@ -32,8 +63,6 @@
         <div class="hero-divider fade-in-up delay-1"></div>
         <p class="hero-subtitle script-font text-white fade-in-up delay-2">Nuestra Boda</p>
       </div>
-      <!-- Decorative falling petals container -->
-      <div class="petals-container"></div>
     </section>
 
     <!-- Section 2: Countdown & Music -->
@@ -87,8 +116,6 @@
       </div>
 
       <h3 class="script-font real-gold-text text-xl mt-lg">A celebrar juntos el inicio de nuestra vida juntas</h3>
-      <!-- Decorative falling petals container -->
-      <div class="petals-container"></div>
     </section>
 
     <!-- Section 5: Date -->
@@ -145,18 +172,17 @@
 
         <div class="dress-code-images mb-md">
           <div class="dress-code-item">
-            <img src="src/assets/traje.png" alt="Traje" />
+            <img src="src/assets/traje.png" alt="Traje" class="dress-code-black" />
             <p class="sans-font text-white text-sm mt-xs">Traje</p>
           </div>
           <div class="dress-code-item">
-            <img src="src/assets/vestido.png" alt="Vestido" />
+            <img src="src/assets/vestido.png" alt="Vestido" class="dress-code-black" />
             <p class="sans-font text-white text-sm mt-xs">Vestido</p>
           </div>
         </div>
 
-        <p class="sans-font text-white text-sm">Se reserva el color <strong><span
-              style="color: #000000; -webkit-text-stroke: 0.8px #ffffff; text-shadow: 0 0 2px rgba(255,255,255,0.8);">Negro</span></strong>
-          y <strong><span style="color: #d8d8d8; text-shadow: 0 0 6px rgba(220, 220, 220, 0.6);">Plata</span></strong>
+        <p class="sans-font text-white text-sm">Vestimenta obligatoriamente en color <strong><span
+              style="color: #1a1a1a;">Negro</span></strong>
         </p>
       </div>
 
@@ -219,7 +245,7 @@
 
     <!-- Section 9: RSVP -->
     <section class="rsvp-section text-center reveal slide-up">
-      <div class="info-card gold-border" style="padding: 3rem 2rem; background: rgba(0,0,0,0.5);">
+      <div class="info-card gold-border" style="padding: 3rem 2rem; background: rgba(255, 255, 255, 0.6);">
         <h2 class="cinzel-font gold-text text-xxl mb-sm">Asistencia</h2>
         <p class="sans-font text-white text-md mb-lg">Por favor, confirma tu asistencia para poder organizar juntos este
           gran día.</p>
@@ -247,14 +273,14 @@
   </main>
 
   <div class="floating-music-player">
-    <button id="play-music-btn" class="floating-music-btn pulse-anim">
+    <button id="play-music-btn" class="floating-music-btn" type="button" aria-label="Reproducir música">
       <svg id="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
         <path d="M8 5v14l11-7z" />
       </svg>
       <svg id="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:none;">
         <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
       </svg>
-      <span class="music-text cinzel-font">Reproduceme</span>
+      <span id="music-text" class="music-text cinzel-font">Música</span>
     </button>
     <audio id="bg-music" src="src/assets/Carlos Rivera - Te Esperaba (Lyric Video) - CarlosRiveraVEVO.mp3" loop></audio>
   </div>
